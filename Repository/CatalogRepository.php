@@ -21,7 +21,7 @@ class CatalogRepository implements CatalogRepositoryInterface
         $search = !empty($search) ? $search : null;
         $category = !empty($category) ? $category : null;
 
-        $result = $this->db->prepare(" CALL sp_search_catalog_count (:search , :category)");
+        $result = $this->db->prepare(" SELECT COUNT(DISTINCT vc.media_id) AS total FROM view_catalog vc WHERE (:search IS NULL OR :search = '' OR vc.title LIKE CONCAT('%', :search, '%') OR EXISTS (SELECT 1 FROM Media_People mp JOIN People p ON p.people_id = mp.people_id WHERE mp.media_id = vc.media_id AND p.fullname LIKE CONCAT('%', :search, '%'))) AND (:category IS NULL OR LOWER(vc.category) = LOWER(:category))"); // prepare for sql injection 
 
         $result->bindValue(
             ':search',
@@ -48,7 +48,7 @@ class CatalogRepository implements CatalogRepositoryInterface
     // Get complete catalog list with pagination
     function get_full_catalog($limit = null, $offset = 0)
     {
-        $result = $this->db->prepare(" CALL sp_get_full_catalog ( ? , ? )");
+        $result = $this->db->prepare(" SELECT media_id, title, category, img FROM view_catalog ORDER BY REPLACE(REPLACE(REPLACE(title, 'The ', ''), 'An ', ''), 'A ', '') LIMIT ? OFFSET ?");
 
         $result->bindParam(
             1,
@@ -70,7 +70,7 @@ class CatalogRepository implements CatalogRepositoryInterface
     // Get catalog items by category
     function get_category_catalog($category, $limit = null, $offset = 0)
     {
-        $result = $this->db->prepare(" CALL sp_get_catalog ( ? , ? , ? )");
+        $result = $this->db->prepare(" SELECT media_id, title, category, img FROM view_catalog WHERE LOWER(category) = LOWER(?) ORDER BY REPLACE(REPLACE(REPLACE(title, 'The ', ''), 'An ', ''), 'A ', '') LIMIT ? OFFSET ?");
 
         $result->bindParam(1, $category, PDO::PARAM_STR);
 
@@ -91,28 +91,26 @@ class CatalogRepository implements CatalogRepositoryInterface
         return $catalog;
     }
 
+
     // Search catalog items by keyword and category
     function get_search_catalog($search, $category = null, $limit = null, $offset = 0)
     {
         $search = ($search === '' ? null : $search);
         $category = ($category === '' ? null : $category);
 
-        $result = $this->db->prepare(" CALL sp_search_catalog (? , ? , ? , ? )");
+        $result = $this->db->prepare(" SELECT DISTINCT vc.media_id, vc.title, vc.category, vc.img FROM view_catalog vc WHERE (? IS NULL OR ? = '' OR vc.title LIKE CONCAT('%', ?, '%') OR EXISTS (SELECT 1 FROM Media_People mp JOIN People p ON p.people_id = mp.people_id WHERE mp.media_id = vc.media_id AND p.fullname LIKE CONCAT('%', ?, '%'))) AND (? IS NULL OR LOWER(vc.category) = LOWER(?)) ORDER BY REPLACE(REPLACE(REPLACE(vc.title, 'The ', ''), 'An ', ''), 'A ', '') LIMIT ? OFFSET ?");
 
-        $result->bindValue(
-            1,
-            $search,
-            $search === null ? PDO::PARAM_NULL : PDO::PARAM_STR
-        );
+        $searchType = $search === null ? PDO::PARAM_NULL : PDO::PARAM_STR;
+        $categoryType = $category === null ? PDO::PARAM_NULL : PDO::PARAM_STR;
 
-        $result->bindValue(
-            2,
-            $category,
-            $category === null ? PDO::PARAM_NULL : PDO::PARAM_STR
-        );
-
-        $result->bindValue(3, $limit, PDO::PARAM_INT);
-        $result->bindValue(4, $offset, PDO::PARAM_INT);
+        $result->bindValue(1, $search, $searchType);
+        $result->bindValue(2, $search, $searchType);
+        $result->bindValue(3, $search, $searchType);
+        $result->bindValue(4, $search, $searchType);
+        $result->bindValue(5, $category, $categoryType);
+        $result->bindValue(6, $category, $categoryType);
+        $result->bindValue(7, $limit, PDO::PARAM_INT);
+        $result->bindValue(8, $offset, PDO::PARAM_INT);
 
         $result->execute();
 

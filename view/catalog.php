@@ -1,29 +1,35 @@
 <?php require BASE_PATH . '/view/layout/header.php'; ?>
-
+<?php
+$found_in_full_catalog = $found_in_full_catalog ?? 0;
+?>
 <div class="section catalog page">
 	<div class="wrapper">
 
 		<h1>
 			<?php
-			if (!empty($search)) {
-				echo 'Search results for "' . htmlspecialchars($search) . '"';
 
-				if (!empty($section)) {
-					echo ' in ' . ucfirst($section);
-				}
-			} else {
-				if (!empty($section)) {
-					echo "<a href='index.php?page=catalog'>Full Catalog</a> &gt; ";
-				}
+			$isSearching = !empty($search);
+			$hasSection  = !empty($section);
 
-				echo htmlspecialchars($pageTitle);
+			$title = $isSearching
+				? 'Search results for "' . htmlspecialchars($search) . '"'
+				: htmlspecialchars($pageTitle);
+
+			if ($hasSection) {
+
+				$title .= $isSearching
+					? ' in ' . ucfirst($section)
+					: " <a href='index.php?page=catalog'>Full Catalog</a> &gt; ";
 			}
+
+			echo $title;
 			?>
 		</h1>
 
-		<?php if ($total_items < 1): ?>
+		<?php if ($totalItems < 1): ?>
 
 			<?php if (!empty($section) && $found_in_full_catalog > 0): ?>
+
 
 				<p>You are searching in the wrong section. Please check again.</p>
 

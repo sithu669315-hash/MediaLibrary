@@ -18,7 +18,7 @@ class FormatRepository implements FormatRepositoryInterface
     // Get formats based on selected category
     function get_format_drop_down($category = null)
     {
-        $result = $this->db->prepare(" CALL sp_get_formats_by_category (:category)");
+        $result = $this->db->prepare(" SELECT DISTINCT LOWER(category) AS category, format FROM view_catalog WHERE (:category IS NULL OR LOWER(category) = LOWER(:category)) ORDER BY category, format");
 
         $result->bindValue(
             ':category',
@@ -53,7 +53,7 @@ class FormatRepository implements FormatRepositoryInterface
     // Get genres based on selected category
     function get_genres_drop_down($category = null)
     {
-        $result = $this->db->prepare(" CALL sp_get_genres_by_category (:category)");
+        $result = $this->db->prepare(" SELECT DISTINCT LOWER(category) AS category, genre FROM view_catalog WHERE (:category IS NULL OR LOWER(category) = LOWER(:category)) ORDER BY category, genre");
 
         $result->bindValue(
             ':category',

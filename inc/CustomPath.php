@@ -5,8 +5,10 @@ spl_autoload_register(function ($class) {
 
     $paths = [
         'Controller/',
-        'Model/Service/',
-        'Model/Repository/',
+        'Service/',
+        'Repository/',
+        'Interface/',
+        'Model/',
         'view/',           // ItemView lives here
         'inc/',             // Database, helpers if class-based
     ];

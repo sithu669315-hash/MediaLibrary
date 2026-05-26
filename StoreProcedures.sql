@@ -300,8 +300,8 @@ DROP PROCEDURE IF EXISTS sp_search_catalog_count;
 
 DELIMITER $$
 
-CREATE PROCEDURE sp_search_catalog_count (
-    IN p_search   VARCHAR(255),
+            CREATE PROCEDURE sp_search_catalog_count (
+                  IN p_search   VARCHAR(255),
     IN p_category VARCHAR(100)
 )
 BEGIN
