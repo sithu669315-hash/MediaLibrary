@@ -177,31 +177,3 @@ INSERT INTO `Books`(`media_id`,`publisher`,`isbn`) VALUES
 (10,'No Starch Press','9781593279509'),
 (11,'O\'Reilly','9780596007126'),
 (12,'MIT Press','9780262033848');
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

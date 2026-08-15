@@ -63,14 +63,14 @@ class SuggestController
         ];
 
         // Sanitize user input
-        $data['name']     = trim(filter_input(INPUT_POST, "name", FILTER_SANITIZE_SPECIAL_CHARS));
-        $data['email']    = trim(filter_input(INPUT_POST, "email", FILTER_SANITIZE_EMAIL));
-        $data['category'] = trim(filter_input(INPUT_POST, "category", FILTER_SANITIZE_SPECIAL_CHARS));
-        $data['title']    = trim(filter_input(INPUT_POST, "title", FILTER_SANITIZE_SPECIAL_CHARS));
-        $data['format']   = trim(filter_input(INPUT_POST, "format", FILTER_SANITIZE_SPECIAL_CHARS));
-        $data['genre']    = trim(filter_input(INPUT_POST, "genre", FILTER_SANITIZE_SPECIAL_CHARS));
-        $data['year']     = trim(filter_input(INPUT_POST, "year", FILTER_SANITIZE_NUMBER_INT));
-        $data['details']  = trim(filter_input(INPUT_POST, "details", FILTER_SANITIZE_SPECIAL_CHARS));
+$data['name']     = trim(filter_input(INPUT_POST, "name", FILTER_SANITIZE_SPECIAL_CHARS) ?? '');
+$data['email']    = trim(filter_input(INPUT_POST, "email", FILTER_SANITIZE_EMAIL) ?? '');
+$data['category'] = trim(filter_input(INPUT_POST, "category", FILTER_SANITIZE_SPECIAL_CHARS) ?? '');
+$data['title']    = trim(filter_input(INPUT_POST, "title", FILTER_SANITIZE_SPECIAL_CHARS) ?? '');
+$data['format']   = trim(filter_input(INPUT_POST, "format", FILTER_SANITIZE_SPECIAL_CHARS) ?? '');
+$data['genre']    = trim(filter_input(INPUT_POST, "genre", FILTER_SANITIZE_SPECIAL_CHARS) ?? '');
+$data['year']     = trim(filter_input(INPUT_POST, "year", FILTER_SANITIZE_NUMBER_INT) ?? '');
+$data['details']  = trim(filter_input(INPUT_POST, "details", FILTER_SANITIZE_SPECIAL_CHARS) ?? '');
 
         // Validate required fields
         if (
