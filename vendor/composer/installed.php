@@ -3,7 +3,7 @@
         'name' => 'hsumyatnoe/medialibrary',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => '9ac694a89c970c3714e0de0f900274f0ee6a62ed',
+        'reference' => '81324f7a3e65145b431e8a4da44b94d9b2ad4e4d',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -22,7 +22,7 @@
         'hsumyatnoe/medialibrary' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '9ac694a89c970c3714e0de0f900274f0ee6a62ed',
+            'reference' => '81324f7a3e65145b431e8a4da44b94d9b2ad4e4d',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
